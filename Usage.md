@@ -13,7 +13,7 @@ qDebug() << _content;
 _qmz.extractFile(0);
 
 // -->> ../output_folder/folder/file.txt
-_qmz.extractFile("folder/file.txt", true);
+_qmz.extractFile("folder/file.txt", true); // if true, then with the path recreated
 
 // -->> ../output_folder/file.txt
 _qmz.extractFile("folder/file.txt", false);
