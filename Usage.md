@@ -30,8 +30,9 @@ if (_qmz) {
 
 ZipContentsList::const_iterator it;
 for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
-    if (it.value().endsWith(".docx"))
-        _qmz.extractIndex(it.key(), false);
+    const QString _file_name = it.value();
+    if (_file_name.endsWith(".docx"))
+        _qmz.extractIndex(it.key(), false); // extract to root of the output folder
 }
 
 ```
