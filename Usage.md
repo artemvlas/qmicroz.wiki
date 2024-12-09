@@ -19,6 +19,23 @@ _qmz.extractFile("folder/file.txt", true); // if true, then with the path recrea
 _qmz.extractFile("folder/file.txt", false); // if false, then the file will be extracted
                                             // to the root of the output folder
 ```
+### Extract all *.docx files to a specified folder
+```
+ZipContentsList _zip_contents;
+QMicroz _qmz("zip_file");
+if (_qmz) {
+   _qmz.setOutputFolder("D:/Docs");
+   _zip_contents = _qmz.contents();
+}
+
+ZipContentsList::const_iterator it;
+for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
+    if (it.value().endsWith(".docx"))
+        _qmz.extractIndex(it.key(), false);
+}
+
+```
+
 ### Creating a zip archive from a list of files and/or folders
 ```
 QStringList _paths;
