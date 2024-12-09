@@ -18,6 +18,16 @@ _qmz.extractFile("folder/file.txt", true);
 // -->> ../output_folder/file.txt
 _qmz.extractFile("folder/file.txt", false);
 ```
+### Creating a zip archive from a list of files and/or folders
+```
+QStringList _paths;
+_paths << "file1_path";
+_paths << "folder_path";
+_paths << "file2_path";
+
+QMicroz::compress_list(_paths, "zip_file_path");
+```
+
 ### Working with buffered zip
 ```
 QByteArray _first_file_from_zip; // will store the decompressed data of the first file
