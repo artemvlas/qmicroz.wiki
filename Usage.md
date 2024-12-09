@@ -16,7 +16,7 @@ _qmz.extractFile(0);
 _qmz.extractFile("folder/file.txt", true); // if true, then with the path recreated
 
 // -->> ../output_folder/file.txt
-_qmz.extractFile("folder/file.txt", false);
+_qmz.extractFile("folder/file.txt", false); // if false, then the file will be extracted to the root of the output folder
 ```
 ### Creating a zip archive from a list of files and/or folders
 ```
