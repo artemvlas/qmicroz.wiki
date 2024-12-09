@@ -34,7 +34,12 @@ for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
     if (_file_name.endsWith(".docx"))
         _qmz.extractIndex(it.key(), false); // extract to the root of the output folder
 }
+```
+### Create a zip file based on a json byte array
+```
+const QByteArray _data = QJsonDocument(some_content).toJson();
 
+QMicroz::compress_buf(_data, "displayed_file_name.json", "zip_file_path");
 ```
 
 ### Creating a zip archive from a list of files and/or folders
