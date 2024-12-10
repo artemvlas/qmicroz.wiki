@@ -32,7 +32,7 @@ ZipContentsList::const_iterator it;
 for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
     const QString _file_name = it.value();
     if (_file_name.endsWith(".docx"))
-        _qmz.extractIndex(it.key(), false); // extract to the root of the output folder
+        _qmz.extractIndex(it.key());
 }
 ```
 ### Create a zip file based on a json byte array
