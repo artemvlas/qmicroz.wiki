@@ -35,6 +35,15 @@ for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
         _qmz.extractIndex(it.key());
 }
 ```
+### The same thing, but in a different way
+```
+for (int i = 0; i < _qmz.count(); ++i) {
+    if (_qmz.itemName(i).endsWith(".docx"))
+        _qmz.extractIndex(i);
+}
+
+```
+
 ### Create a zip file based on a json byte array
 ```
 const QByteArray _data = QJsonDocument(some_content).toJson();
