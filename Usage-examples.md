@@ -35,13 +35,21 @@ for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
         _qmz.extractIndex(it.key());
 }
 ```
-### The same thing, but in a different way
+### ... a different way to iterate
 ```
 for (int i = 0; i < _qmz.count(); ++i) {
     if (_qmz.itemName(i).endsWith(".docx"))
         _qmz.extractIndex(i);
 }
-
+```
+### Find out the total data size to be extracted
+```
+qint64 _total_size = 0;
+QMicroz _qmz("zip_file");
+if (_qmz) {
+    for (int i = 0; i < _qmz.count(); ++i)
+        _total_size += _qmz.itemUnCompSize(i);
+}
 ```
 
 ### Create a zip file based on a json byte array
