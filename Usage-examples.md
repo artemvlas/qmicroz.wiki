@@ -1,6 +1,6 @@
 ### How to get a list of archive contents?
 ```
-ZipContentsList _content; // { int index : "filename/path inside zip" }
+ZipContents _content; // { int index : "filename/path inside zip" }
 
 QMicroz _qmz("path_to_zip");
 if (_qmz) // checking whether the archive has opened
@@ -21,14 +21,14 @@ _qmz.extractFile("folder/file.txt", false); // if false, then the file will be e
 ```
 ### Extract all *.docx files to a specified folder
 ```
-ZipContentsList _zip_contents;
+ZipContents _zip_contents;
 QMicroz _qmz("zip_file");
 if (_qmz) {
    _qmz.setOutputFolder("D:/Docs");
    _zip_contents = _qmz.contents();
 }
 
-ZipContentsList::const_iterator it;
+ZipContents::const_iterator it;
 for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
     const QString _file_name = it.value();
     if (_file_name.endsWith(".docx"))
@@ -38,7 +38,7 @@ for (it = _zip_contents.constBegin(); it != _zip_contents.constEnd(); ++it) {
 ### ... a different way to iterate
 ```
 for (int i = 0; i < _qmz.count(); ++i) {
-    if (_qmz.itemName(i).endsWith(".docx"))
+    if (_qmz.name(i).endsWith(".docx"))
         _qmz.extractIndex(i);
 }
 ```
@@ -48,7 +48,7 @@ qint64 _total_size = 0;
 QMicroz _qmz("zip_file");
 if (_qmz) {
     for (int i = 0; i < _qmz.count(); ++i)
-        _total_size += _qmz.itemUnCompSize(i);
+        _total_size += _qmz.sizeUncompressed(i);
 }
 ```
 
@@ -79,7 +79,7 @@ if (_file.open(QFile::ReadOnly)) {
     if (_ba.startsWith("PK")) { // is compressed
         QMicroz _qmz(_ba);
         if (_qmz)
-            _first_file_from_zip = _qmz.extract_to_ram(0).m_data; 
+            _first_file_from_zip = _qmz.extractToBuf(0).m_data; 
     }
 }
 ```
