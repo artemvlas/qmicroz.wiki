@@ -1,4 +1,4 @@
-Welcome to the qmicroz wiki!
+Welcome to the QMicroz wiki!
 
-[[Linking | Linking]]
+[[Linking | Linking]]\
 [[Usage examples | Usage-examples]]
