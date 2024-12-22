@@ -9,4 +9,5 @@
       cd build
       cmake .. -DCMAKE_BUILD_TYPE=Release
       make -j$(nproc)
+
       [optional] sudo make install
