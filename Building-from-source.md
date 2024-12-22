@@ -2,7 +2,7 @@
 
       git clone https://github.com/artemvlas/qmicroz
 
-* If you are on Arch Linux (or similar), you can simply use the script: 'scripts/make_install.sh'
+* Arch Linux (or similar) users can simply run the script: _scripts/make_install.sh_
 * Or do it yourself:
 
       mkdir build
