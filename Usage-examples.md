@@ -10,7 +10,7 @@ qDebug() << _content;
 ### How to extract the selected file?
 ```
 // -->> the first one
-_qmz.extractFile(0);
+_qmz.extractIndex(0);
 
 // -->> ../output_folder/folder/file.txt
 _qmz.extractFile("folder/file.txt", true); // if true, then with the path recreated
@@ -71,15 +71,15 @@ QMicroz::compress_list(_paths, "zip_file_path");
 
 ### Working with buffered zip
 ```
-QByteArray _first_file_from_zip; // will store the decompressed data of the first file
+QByteArray _first_file_from_zip;      // will store the decompressed data of the first file
 QFile _file("zip_file_path");
 if (_file.open(QFile::ReadOnly)) {
     QByteArray _ba = _file.readAll(); // reading the zip file into memory
 
-    if (_ba.startsWith("PK")) { // is compressed
-        QMicroz _qmz(_ba);
+    if (_ba.startsWith("PK")) {       // checking whether the byte array is an archive
+        QMicroz _qmz(_ba);            // setting the buffered zip
         if (_qmz)
-            _first_file_from_zip = _qmz.extractToBuf(0).m_data; 
+            _first_file_from_zip = _qmz.extractData(0); 
     }
 }
 ```
