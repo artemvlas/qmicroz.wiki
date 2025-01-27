@@ -13,10 +13,10 @@ qDebug() << content;
 qmz.extractIndex(0);
 
 // -->> ../output_folder/folder/file.txt
-qmz.extractFile("folder/file.txt", true); // if true, then with the path recreated
+qmz.extractFile("folder/file.txt", true);   // if true, then with the path recreated
 
 // -->> ../output_folder/file.txt
-qmz.extractFile("folder/file.txt", false); // if false, then the file will be extracted
+qmz.extractFile("folder/file.txt", false);  // if false, then the file will be extracted
                                             // to the root of the output folder
 ```
 ### Extract all *.docx files to a specified folder
@@ -74,7 +74,7 @@ QMicroz::compress_list(_paths, "zip_file_path");
 QByteArray first_file_from_zip;       // will store the decompressed data of the first file
 QFile file("zip_file_path");
 if (file.open(QFile::ReadOnly)) {
-    QByteArray ba = _file.readAll();  // reading the zip file into memory
+    QByteArray ba = file.readAll();   // reading the zip file into memory
 
     if (ba.startsWith("PK")) {        // checking whether the byte array is an archive
         QMicroz qmz(ba);              // setting the buffered zip
