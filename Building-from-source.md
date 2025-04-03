@@ -5,7 +5,7 @@
 * Arch Linux (or similar) users can simply run the script: _scripts/make_install.sh_
 * Or do it yourself:
 
-      # Set `-DBUILD_SHARED_LIBS=ON` for SHARED lib build, `=OFF` for STATIC
+      # Set -DBUILD_SHARED_LIBS=ON for SHARED lib build, =OFF for STATIC
 
       mkdir build
       cd build
