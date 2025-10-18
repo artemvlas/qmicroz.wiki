@@ -3,6 +3,7 @@ Just add a **qmicroz subfolder** to the main project's _CMakeLists.txt_ file.
 ```
 add_subdirectory(qmicroz)
 ```
+[Example](https://github.com/artemvlas/veretino/tree/main/submodules)
 
 ### How to link a shared library to an existing project:
 Trivial example. Windows system, you have ready-made files: _qmicroz.h_ and _libqmicroz.dll_\
