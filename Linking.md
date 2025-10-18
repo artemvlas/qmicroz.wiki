@@ -1,4 +1,10 @@
-### How to link a compiled library to an existing project:
+### Static adding to a project as a submodule or subfolder:
+Just add a **qmicroz subfolder** to the main project's _CMakeLists.txt_ file.
+```
+add_subdirectory(qmicroz)
+```
+
+### How to link a shared library to an existing project:
 Trivial example. Windows system, you have ready-made files: _qmicroz.h_ and _libqmicroz.dll_\
 Just create a folder in the root of your Qt project (for example **'lib'**) and copy these files into it.
 
