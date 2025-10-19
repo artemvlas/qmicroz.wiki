@@ -76,14 +76,15 @@ QMicroz::compress_list(paths, "zip_file_path");
 ### Working with buffered zip
 ```
 QByteArray first_file_from_zip;       // will store the decompressed data of the first file
-QFile file("zip_file_path");
+QFile file("zip_file_path");          // path to existing zip file
+
 if (file.open(QFile::ReadOnly)) {
     QByteArray ba = file.readAll();   // reading the zip file into memory
 
-    if (ba.startsWith("PK")) {        // checking whether the byte array is an archive
+    if (QMicros::isArchive(ba)) {     // checking whether the byte array is an archive
         QMicroz qmz(ba);              // setting the buffered zip
-        if (qmz)
-            first_file_from_zip = qmz.extractData(0); 
+        
+        first_file_from_zip = qmz.extractData(0);
     }
 }
 ```
