@@ -1,7 +1,11 @@
 ### Static adding to a project as a submodule or subfolder:
-Just add a **qmicroz subfolder** to the main project's _CMakeLists.txt_ file.
+Just add a _qmicroz subdir_ to the main project's _CMakeLists.txt_ file:
 ```
 add_subdirectory(qmicroz)
+```
+And link the library:
+```
+target_link_libraries(${PROJECT_NAME} PRIVATE qmicroz)
 ```
 [Example](https://github.com/artemvlas/veretino/tree/main/submodules)
 
