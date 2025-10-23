@@ -60,7 +60,7 @@ total_size = qmz.sizeUncompressed();
 ```
 const QByteArray data = QJsonDocument(some_content).toJson();
 
-QMicroz::compress_buf(data, "file_name_inside_archive.json", "zip_file_path");
+QMicroz::compress("file_name_inside_archive.json", data, "zip_file_path");
 ```
 
 ### Creating a zip archive from a list of files and/or folders
