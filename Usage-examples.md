@@ -1,4 +1,4 @@
-### How to get a list of archive contents?
+### Get a list of archive contents:
 ```
 ZipContents content; // { int index : "filename/path inside zip" }
 
@@ -7,7 +7,7 @@ if (qmz) // checking whether the archive has opened
     content = qmz.contents();
 qDebug() << content;
 ```
-### How to extract the selected file?
+### Extract a single selected file:
 ```
 // -->> the first one
 qmz.extractIndex(0);
@@ -70,7 +70,7 @@ paths << "file1_path";
 paths << "folder_path";
 paths << "file2_path";
 
-QMicroz::compress_list(paths, "zip_file_path");
+QMicroz::compress(paths, "zip_file_path");
 ```
 
 ### Working with buffered zip
