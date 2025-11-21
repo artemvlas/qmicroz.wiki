@@ -1,5 +1,5 @@
 Welcome to the QMicroz wiki!
 
 [[Building | Building-from-source]]\
-[[Linking | Linking]]\
+[[Integration | Integration-into-a-project]]\
 [[Usage examples | Usage-examples]]
