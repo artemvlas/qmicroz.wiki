@@ -11,6 +11,12 @@ And link the library:
 ```
 target_link_libraries(${PROJECT_NAME} PRIVATE qmicroz)
 ```
+And then in your *.cpp file:
+```
+#include "qmicroz.h"
+
+QMicroz::extract("zip_file_path");
+```
 [Example](https://github.com/artemvlas/veretino/tree/main/submodules)
 
 ### How to link a shared library to an existing project:
@@ -23,8 +29,4 @@ include_directories("lib")
 link_directories("lib")
 
 target_link_libraries(${PROJECT_NAME} PRIVATE qmicroz)
-```
-And then in your *.cpp file:
-```
-#include "qmicroz.h"
 ```
