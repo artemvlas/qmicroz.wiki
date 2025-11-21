@@ -1,5 +1,9 @@
 ### Static adding to a project as a submodule or subfolder:
-Just add a _qmicroz subdir_ to the main project's _CMakeLists.txt_ file:
+Integration as a submodule:
+```
+git submodule add https://github.com/artemvlas/qmicroz <path-to-submodule>
+```
+add the _qmicroz subdir_ to the main project's _CMakeLists.txt_ file:
 ```
 add_subdirectory(qmicroz)
 ```
