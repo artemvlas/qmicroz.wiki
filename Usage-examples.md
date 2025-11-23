@@ -1,6 +1,6 @@
 ### Get a list of archive contents:
 ```
-ZipContents content; // { int index : "filename/path inside zip" }
+ZipContents content; // { "entry name-path" : int index }
 
 QMicroz qmz("path_to_zip");
 if (qmz) // checking whether the archive has opened
@@ -38,9 +38,9 @@ ZipContents zip_contents = qmz.contents();
 ZipContents::const_iterator it;
 
 for (it = zip_contents.constBegin(); it != zip_contents.constEnd(); ++it) {
-    const QString file_name = it.value();
+    const QString file_name = it.key();
     if (file_name.endsWith(".docx"))
-        qmz.extractIndex(it.key());
+        qmz.extractIndex(it.value());
 }
 ```
 ### Find out the total data size to be extracted
