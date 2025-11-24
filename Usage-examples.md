@@ -9,6 +9,10 @@ qmz << "folder_path";
 qmz << BufFile("file_name", file_data);
 ...
 ```
+### Check if _path_ is a valid zip archive:
+```
+QMicroz::isZipFile("zip_path");
+```
 
 ### Get a list of archive contents:
 ```
@@ -49,7 +53,7 @@ ZipContents zip_contents = qmz.contents();
 ZipContents::const_iterator it;
 
 for (it = zip_contents.constBegin(); it != zip_contents.constEnd(); ++it) {
-    const QString file_name = it.key();
+    QString file_name = it.key();
     if (file_name.endsWith(".docx"))
         qmz.extractIndex(it.value());
 }
