@@ -1,3 +1,15 @@
+### Zip various items:
+```
+QMicroz qmz("zip_path", QMicroz::ModeWrite);
+
+qmz.addToZip("source_path");
+qmz.addToZip("folder_path", "entry_path");
+qmz << "file_path";
+qmz << "folder_path";
+qmz << BufFile("file_name", file_data);
+...
+```
+
 ### Get a list of archive contents:
 ```
 ZipContents content; // { "entry name-path" : int index }
@@ -13,11 +25,10 @@ qDebug() << content;
 qmz.extractIndex(0);
 
 // -->> ../output_folder/folder/file.txt
-qmz.extractFile("folder/file.txt", true);   // if true, then with the path recreated
+qmz.extractFile("folder/file.txt");
 
-// -->> ../output_folder/file.txt
-qmz.extractFile("folder/file.txt", false);  // if false, then the file will be extracted
-                                            // to the root of the output folder
+// -->> ../custom_folder/custom_name.txt
+qmz.extractFile("folder/file.txt", "output_path");
 ```
 ### Extract all *.docx files to a specified folder
 ```
