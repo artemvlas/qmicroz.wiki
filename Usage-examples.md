@@ -28,15 +28,15 @@ qDebug() << content;
 // -->> the first one
 qmz.extractIndex(0);
 
-// -->> ../output_folder/folder/file.txt
-qmz.extractFile("folder/file.txt");
+// -->> ../output_folder/fooFolder/fooFile.txt
+qmz.extractFile("fooFolder/fooFile.txt");
 
 // -->> ../custom_folder/custom_name.txt
-qmz.extractFile("folder/file.txt", "output_path");
+qmz.extractFile("fooFolder/fooFile.txt", "output_path");
 ```
 ### Extract all *.docx files to a specified folder
 ```
-QMicroz qmz("zip_file");
+QMicroz qmz("zip_file", QMicroz::ModeRead);
 if (!qmz)
     return;
 
