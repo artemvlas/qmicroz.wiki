@@ -5,6 +5,8 @@ git submodule add https://github.com/artemvlas/qmicroz <path-to-submodule>
 ```
 add the _qmicroz subdir_ to the main project's _CMakeLists.txt_ file:
 ```
+set(BUILD_TESTS OFF)
+set(INSTALL_FILES OFF)
 add_subdirectory(qmicroz)
 ```
 And link the library:
