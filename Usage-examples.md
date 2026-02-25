@@ -8,6 +8,7 @@ qmz << "file_path";
 qmz << "folder_path";
 qmz << BufFile("file_name", file_data);
 ...
+qmz.closeArchive();
 ```
 ### Check if _path_ is a valid zip archive:
 ```
