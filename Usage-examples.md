@@ -8,6 +8,9 @@ qmz << "file_path";
 qmz << "folder_path";
 qmz << BufFile("file_name", file_data);
 ...
+
+// Finalization of the new archive. If not explicitly specified,
+// will occur automatically when the <qmz> object is destroyed.
 qmz.closeArchive();
 ```
 ### Check if _path_ is a valid zip archive:
